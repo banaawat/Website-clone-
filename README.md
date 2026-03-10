@@ -1,40 +1,43 @@
-# Website Cloner
+# Website Cloner 🌐
 
-## Installation Instructions
+Clone any website for offline access or AI analysis. Built with Playwright + TypeScript.
 
-To set up the Website Cloner project, follow these steps:
-
-1. **Clone the repository:**  
-   Use git to clone the repository to your local machine:
-   ```bash
-   git clone https://github.com/banaawat/Website-clone-
-   cd Website-clone-
-   ```
-
-2. **Install dependencies:**  
-   Make sure you have Node.js and npm installed. Then install the required dependencies:
-   ```bash
-   npm install
-   ```
-
-3. **Set up configuration:**  
-   Create a `.env` file in the root directory and set the necessary environment variables.
-
-## Usage Instructions
-
-To run the Website Cloner, use the following command:
+## Install
 ```bash
-npm start
+git clone https://github.com/banaawat/Website-clone-
+cd Website-clone-
+npm install
+npx playwright install chromium
 ```
 
-This will start the application on your local server.
+## Usage
+```bash
+npm start -- --url https://example.com --maxPages 20
+```
 
-### Features
-- Clone any website easily.
-- Customize the cloned website.
+Replace `https://example.com` with any website you want to clone.  
+`--maxPages` controls how many pages to crawl (default: unlimited).
 
-### Contributing
-Contributions are welcome! Feel free to open a Pull Request or create an issue.
+## Output
+
+Cloned site saves to `cloned-site/` folder. Open it with:
+```bash
+cd cloned-site && python3 -m http.server
+```
+
+Then open `http://localhost:8000` in your browser.
+
+## Features
+
+- Crawls entire websites recursively
+- Saves HTML + assets (CSS, fonts, images)
+- Configurable page limit
+- Works with any public website
+
+## Use with AI
+
+Clone any competitor or prospect site, then upload the `cloned-site/` folder to Claude, Gemini, or ChatGPT for design and messaging analysis.
 
 ## License
-This project is licensed under the MIT License.
+
+MIT
